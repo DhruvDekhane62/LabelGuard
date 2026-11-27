@@ -1,0 +1,85 @@
+# Illustrative academic rule set — verify against official FDA 21 CFR Part 801 text before real-world use.
+rules:
+  - rule_id: FDA-801-UDI-01
+    version: 1.0.0
+    regulation: FDA 21 CFR Part 801
+    clause: "21 CFR Part 801 (Subpart B - Labeling Requirements for Unique Device Identification)"
+    title: UDI-DI must be present on label
+    severity: Critical
+    applies_to:
+      markets: [US]
+    check:
+      op: field_present
+      field: udi_di
+    fix_hint: "Add the Unique Device Identifier (UDI-DI) from product master data."
+
+  - rule_id: FDA-801-UDI-02
+    version: 1.0.0
+    regulation: FDA 21 CFR Part 801
+    clause: "21 CFR Part 801 (Subpart B)"
+    title: UDI-DI must match product master data
+    severity: Critical
+    applies_to:
+      markets: [US]
+    check:
+      op: field_equals_master_data
+      field: udi_di
+      master_field: udi_di
+    fix_hint: "Update the printed UDI-DI to match the AccessGUDID / product master record."
+
+  - rule_id: FDA-801-RX-01
+    version: 1.0.0
+    regulation: FDA 21 CFR Part 801
+    clause: "21 CFR Part 801 (Prescription devices)"
+    title: Prescription statement (Rx only) required for prescription devices
+    severity: Major
+    applies_to:
+      markets: [US]
+      rx_only: true
+    check:
+      op: text_contains_any
+      terms: ["Rx only", "Rx Only", "Caution: Federal law restricts"]
+    fix_hint: "Add 'Rx only' beneath the device description on US labels."
+
+  - rule_id: FDA-801-MFR-01
+    version: 1.0.0
+    regulation: FDA 21 CFR Part 801
+    clause: "21 CFR Part 801 (Name and place of business)"
+    title: Manufacturer name must be present and match master data
+    severity: Major
+    applies_to:
+      markets: [US]
+    check:
+      op: field_equals_master_data
+      field: manufacturer
+      master_field: manufacturer
+    fix_hint: "Include the legal manufacturer name matching product master data."
+
+  - rule_id: FDA-801-EXP-01
+    version: 1.0.0
+    regulation: FDA 21 CFR Part 801
+    clause: "21 CFR Part 801 (Date format on medical device labels)"
+    title: Expiration date must follow ISO 8601 (YYYY-MM-DD)
+    severity: Minor
+    applies_to:
+      markets: [US]
+      has_shelf_life: true
+    check:
+      op: date_valid
+      field: expiry_date
+      format: "%Y-%m-%d"
+    fix_hint: "Format the expiration date as YYYY-MM-DD (ISO 8601)."
+
+  - rule_id: FDA-801-REF-01
+    version: 1.0.0
+    regulation: FDA 21 CFR Part 801
+    clause: "21 CFR Part 801 (Device identification)"
+    title: Catalogue / model number must match product master data
+    severity: Major
+    applies_to:
+      markets: [US]
+    check:
+      op: field_equals_master_data
+      field: model_no
+      master_field: model_no
+    fix_hint: "Verify the printed REF / model number matches product master data."

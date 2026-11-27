@@ -1,0 +1,53 @@
+# Illustrative academic rule set — verify against official regional market requirements before real-world use.
+rules:
+  - rule_id: MKT-LANG-01
+    version: 1.0.0
+    regulation: Market & Language Policy
+    clause: "Regional Labeling Language Requirements (US/EU/IN/UK)"
+    title: Label language must be permitted for the target market
+    severity: Critical
+    applies_to: {}
+    check:
+      op: language_required_for_market
+      field: detected_language
+    fix_hint: "Translate or assign the label to a language required/permitted by the target market."
+
+  - rule_id: MKT-IN-CDSCO-01
+    version: 1.0.0
+    regulation: CDSCO Medical Devices Rules
+    clause: "Medical Devices Rules (India) — General labeling information"
+    title: Manufacturer address must be present on India market labels
+    severity: Major
+    applies_to:
+      markets: [IN]
+    check:
+      op: field_present
+      field: manufacturer_address
+    fix_hint: "Add manufacturer name and address for India (CDSCO) distribution."
+
+  - rule_id: MKT-UK-UKCA-01
+    version: 1.0.0
+    regulation: UK MDR 2002
+    clause: "UK MDR 2002 (Conformity marking)"
+    title: UKCA or recognized CE mark must appear on UK labels
+    severity: Major
+    applies_to:
+      markets: [UK]
+    check:
+      op: field_matches_regex
+      field: ce_mark
+      pattern: "^(UKCA|CE\\s*\\d{4})$"
+    fix_hint: "Include the UKCA or recognized CE + Notified Body conformity marking on the UK label."
+
+  - rule_id: MKT-WARN-PKG-01
+    version: 1.0.0
+    regulation: ISO 15223-1
+    clause: "ISO 15223-1 (Do not use if package is damaged)"
+    title: Sterile barrier damage warning should appear on sterile devices
+    severity: Info
+    applies_to:
+      sterile: true
+    check:
+      op: text_contains_any
+      terms: ["package is damaged", "damaged", "beschädigt", "endommagé", "dañado"]
+    fix_hint: "Add 'Do not use if package is damaged' warning near sterilization details."

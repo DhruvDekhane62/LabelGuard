@@ -1,0 +1,93 @@
+# Illustrative academic rule set — verify against official ISO 15223-1 standard text before real-world use.
+rules:
+  - rule_id: ISO-15223-STERILE-01
+    version: 1.0.0
+    regulation: ISO 15223-1
+    clause: "ISO 15223-1 (Sterile symbol)"
+    title: Sterile symbol must be present for sterile devices
+    severity: Critical
+    applies_to:
+      sterile: true
+    check:
+      op: symbol_present
+      symbol: STERILE
+    fix_hint: "Add the appropriate ISO 15223-1 STERILE symbol (e.g. STERILE EO / STERILE R) for this sterile device."
+
+  - rule_id: ISO-15223-STERILE-02
+    version: 1.0.0
+    regulation: ISO 15223-1
+    clause: "ISO 15223-1 (Sterilization method consistency)"
+    title: Sterilization method text must match product master data
+    severity: Major
+    applies_to:
+      sterile: true
+      has_sterilization_method: true
+    check:
+      op: field_equals_master_data
+      field: sterilization_method
+      master_field: sterilization_method
+    fix_hint: "Ensure the stated sterilization method (e.g. EO, R, Steam) matches master data."
+
+  - rule_id: ISO-15223-SINGLE-USE-01
+    version: 1.0.0
+    regulation: ISO 15223-1
+    clause: "ISO 15223-1 (Do not re-use symbol)"
+    title: Single-use (do not re-use) symbol must be present
+    severity: Major
+    applies_to:
+      single_use: true
+    check:
+      op: symbol_present
+      symbol: SINGLE_USE
+    fix_hint: "Include the ISO 15223-1 'Do not re-use' (crossed-out 2) symbol."
+
+  - rule_id: ISO-15223-IFU-01
+    version: 1.0.0
+    regulation: ISO 15223-1
+    clause: "ISO 15223-1 (Consult instructions for use symbol)"
+    title: Consult Instructions for Use (IFU) symbol must be present
+    severity: Minor
+    applies_to:
+      device_classes: ["Class IIa", "Class IIb", "Class III"]
+    check:
+      op: symbol_present
+      symbol: CONSULT_IFU
+    fix_hint: "Add the 'Consult instructions for use' symbol."
+
+  - rule_id: ISO-15223-LOT-01
+    version: 1.0.0
+    regulation: ISO 15223-1
+    clause: "ISO 15223-1 (Batch code / LOT symbol)"
+    title: LOT symbol and batch code must be present
+    severity: Major
+    applies_to: {}
+    check:
+      op: symbol_present
+      symbol: LOT
+    fix_hint: "Include the LOT symbol adjacent to the batch/lot identifier."
+
+  - rule_id: ISO-15223-USEBY-01
+    version: 1.0.0
+    regulation: ISO 15223-1
+    clause: "ISO 15223-1 (Use-by date symbol)"
+    title: Use-by date symbol must be present when device has shelf life
+    severity: Major
+    applies_to:
+      has_shelf_life: true
+    check:
+      op: symbol_present
+      symbol: USE_BY
+    fix_hint: "Add the hourglass 'Use-by date' symbol next to the expiry date."
+
+  - rule_id: ISO-15223-ED-01
+    version: 1.0.0
+    regulation: ISO 15223-1
+    clause: "ISO 15223-1 (Standard edition)"
+    title: Symbol artwork set must reference ISO 15223-1:2021
+    severity: Minor
+    applies_to: {}
+    check:
+      op: field_equals_master_data
+      field: symbol_edition
+      master_field: symbol_edition
+    fix_hint: "Update the label symbol artwork library reference to ISO 15223-1:2021."

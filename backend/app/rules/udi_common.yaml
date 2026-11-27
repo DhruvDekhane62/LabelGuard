@@ -1,0 +1,67 @@
+# Illustrative academic rule set — verify against official GS1 / UDI specifications before real-world use.
+rules:
+  - rule_id: UDI-GS1-CHK-01
+    version: 1.0.0
+    regulation: UDI (GS1)
+    clause: "GS1 General Specifications, mod-10 check digit"
+    title: UDI-DI mod-10 check digit must be valid
+    severity: Critical
+    applies_to:
+      markets: [US, EU, UK, IN]
+    check:
+      op: udi_check_digit_valid
+      field: udi_di
+    fix_hint: "Recalculate the GTIN mod-10 check digit for the UDI-DI."
+
+  - rule_id: UDI-BARCODE-MATCH-01
+    version: 1.0.0
+    regulation: UDI (GS1)
+    clause: "GS1 General Specifications (AIDC and HRI consistency)"
+    title: Decoded barcode UDI must match human-readable UDI text
+    severity: Critical
+    applies_to:
+      markets: [US, EU, UK, IN]
+    check:
+      op: barcode_matches_text
+      barcode_field: barcode_udi
+      text_field: udi_di
+    fix_hint: "Regenerate the barcode so its encoded GTIN/UDI matches the printed HRI text."
+
+  - rule_id: UDI-LOT-01
+    version: 1.0.0
+    regulation: UDI (GS1)
+    clause: "GS1 Application Identifiers (AI 10 Batch/Lot)"
+    title: Lot or serial identifier must be present on label
+    severity: Major
+    applies_to: {}
+    check:
+      op: field_present
+      field: lot_number
+    fix_hint: "Ensure the LOT / batch number is clearly printed and encoded in GS1 AI (10)."
+
+  - rule_id: UDI-DATE-ORDER-01
+    version: 1.0.0
+    regulation: UDI (GS1)
+    clause: "GS1 General Specifications (AI 11 Mfg Date / AI 17 Expiry Date)"
+    title: Manufacture date must precede expiration date
+    severity: Critical
+    applies_to:
+      has_shelf_life: true
+    check:
+      op: date_order
+      earlier_field: manufacture_date
+      later_field: expiry_date
+    fix_hint: "Correct the manufacture date or expiration date so manufacture date is earlier than expiry date."
+
+  - rule_id: UDI-MFG-DATE-01
+    version: 1.0.0
+    regulation: UDI (GS1)
+    clause: "ISO 8601 / GS1 AI (11) Date formatting"
+    title: Manufacture date must be a valid YYYY-MM-DD date
+    severity: Minor
+    applies_to: {}
+    check:
+      op: date_valid
+      field: manufacture_date
+      format: "%Y-%m-%d"
+    fix_hint: "Format manufacture date in ISO 8601 (YYYY-MM-DD)."

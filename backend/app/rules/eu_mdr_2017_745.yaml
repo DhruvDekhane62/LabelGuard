@@ -1,0 +1,84 @@
+# Illustrative academic rule set — verify against official EU MDR 2017/745 text before real-world use.
+rules:
+  - rule_id: EU-MDR-A1-23.2-MFR-01
+    version: 1.0.0
+    regulation: EU MDR 2017/745
+    clause: "Annex I, Chapter III, 23.2"
+    title: Manufacturer name and postal address must be present
+    severity: Major
+    applies_to:
+      markets: [EU]
+    check:
+      op: field_present
+      field: manufacturer_address
+    fix_hint: "Add the manufacturer name and full postal address from product master data."
+
+  - rule_id: EU-MDR-A1-23.2-ECREP-01
+    version: 1.0.0
+    regulation: EU MDR 2017/745
+    clause: "Annex I, Chapter III, 23.2"
+    title: EU Authorised Representative must be stated when applicable
+    severity: Major
+    applies_to:
+      markets: [EU]
+      requires_authorized_rep: true
+    check:
+      op: field_present
+      field: authorized_rep
+    fix_hint: "Include the EU Authorised Representative (EC REP) name and address from master data."
+
+  - rule_id: EU-MDR-CE-01
+    version: 1.0.0
+    regulation: EU MDR 2017/745
+    clause: "EU MDR 2017/745 (CE marking of conformity)"
+    title: CE mark with Notified Body number required for Class IIa/IIb/III
+    severity: Critical
+    applies_to:
+      markets: [EU]
+      device_classes: ["Class IIa", "Class IIb", "Class III"]
+    check:
+      op: field_matches_regex
+      field: ce_mark
+      pattern: "^CE\\s*\\d{4}$"
+    fix_hint: "Add the CE mark followed by the 4-digit Notified Body number (e.g. CE 0123)."
+
+  - rule_id: EU-MDR-MD-01
+    version: 1.0.0
+    regulation: EU MDR 2017/745
+    clause: "Annex I, Chapter III, 23.2"
+    title: Medical Device (MD) symbol must be present on EU labels
+    severity: Major
+    applies_to:
+      markets: [EU]
+    check:
+      op: symbol_present
+      symbol: MD
+    fix_hint: "Place the standardized 'MD' medical device symbol on the primary label."
+
+  - rule_id: EU-MDR-UDI-01
+    version: 1.0.0
+    regulation: EU MDR 2017/745
+    clause: "EU MDR 2017/745 (UDI carrier on label)"
+    title: UDI-DI must be present and match product master data
+    severity: Critical
+    applies_to:
+      markets: [EU]
+    check:
+      op: field_equals_master_data
+      field: udi_di
+      master_field: udi_di
+    fix_hint: "Ensure the UDI-DI printed on the EU label matches the master device record."
+
+  - rule_id: EU-MDR-SU-01
+    version: 1.0.0
+    regulation: EU MDR 2017/745
+    clause: "Annex I, Chapter III, 23.2"
+    title: Single-use warning text must appear for single-use devices
+    severity: Major
+    applies_to:
+      markets: [EU]
+      single_use: true
+    check:
+      op: text_contains_any
+      terms: ["Single use", "Do not reuse", "Do not re-use", "Nur zum einmaligen Gebrauch", "Usage unique", "Un solo uso"]
+    fix_hint: "Add the single-use / do not re-use warning in the label language."

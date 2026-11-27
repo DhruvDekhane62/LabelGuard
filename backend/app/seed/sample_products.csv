@@ -1,0 +1,10 @@
+name,model_no,manufacturer,device_class,udi_di,gudid_ref,sterile,single_use,shelf_life_months,manufacturer_address,rx_only,ce_notified_body,authorized_rep,sterilization_method,symbol_edition
+StapleX Pro 60 (Synthetic),STX-60,Meridian MedTech GmbH,Class IIb,08712345678906,SYNTH-GUDID-001,true,true,36,"Industriestr. 12, 80331 Munich, DE",true,0123,"MedRep Europe BV, Amsterdam, NL",EO,ISO 15223-1:2021
+InfuSure P3 Pump Set (Synthetic),INF-P3,AetherBio Systems Inc,Class IIb,08712345678913,SYNTH-GUDID-002,true,true,24,"450 Innovation Way, Boston, MA 02210, US",true,0197,"AetherBio EU Rep, Dublin, IE",EO,ISO 15223-1:2021
+OrthoFix Hip Stem (Synthetic),OFX-HS9,Nordic Ortho AB,Class III,08712345678920,SYNTH-GUDID-003,true,true,60,"Kungsportsavenyen 21, 41136 Gothenburg, SE",true,0123,"Nordic Ortho EU, Brussels, BE",R,ISO 15223-1:2021
+VascuCath Coronary Catheter (Synthetic),VCC-24,Helios Vascular Ltd,Class III,08712345678937,SYNTH-GUDID-004,true,true,36,"18 Science Park, Cambridge CB4 0GZ, UK",true,0482,"Helios EU Rep, Paris, FR",EO,ISO 15223-1:2021
+PureFlow Safety Syringe 10mL (Synthetic),PFS-10,Surya MedTech Pvt Ltd,Class IIa,08712345678944,SYNTH-GUDID-005,true,true,48,"Plot 14 Sector V, Indore 452010, IN",false,0123,"Surya EU Rep, Berlin, DE",EO,ISO 15223-1:2021
+NeuroPulse Micro-Probe (Synthetic),NPP-07,Kestrel NeuroTech Corp,Class III,08712345678951,SYNTH-GUDID-006,true,true,24,"900 Foothill Blvd, San Jose, CA 95110, US",true,0123,"Kestrel EU Rep, Milan, IT",R,ISO 15223-1:2021
+ClearView Trocar 12mm (Synthetic),CVT-12,Meridian MedTech GmbH,Class IIa,08712345678968,SYNTH-GUDID-007,true,true,36,"Industriestr. 12, 80331 Munich, DE",true,0123,"MedRep Europe BV, Amsterdam, NL",EO,ISO 15223-1:2021
+CardioSeal Bio-Patch (Synthetic),CSB-04,Helios Vascular Ltd,Class III,08712345678975,SYNTH-GUDID-008,true,true,24,"18 Science Park, Cambridge CB4 0GZ, UK",true,0482,"Helios EU Rep, Paris, FR",R,ISO 15223-1:2021
+AeroResp Nebulizer Mask (Synthetic),ARM-02,Surya MedTech Pvt Ltd,Class I,08712345678982,SYNTH-GUDID-009,false,true,36,"Plot 14 Sector V, Indore 452010, IN",false,,"Surya EU Rep, Berlin, DE",,ISO 15223-1:2021

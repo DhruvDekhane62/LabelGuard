@@ -1,0 +1,9 @@
+[project]
+name = "labelguard-backend"
+version = "0.1.0"
+description = "LabelGuard Medical Device Label Compliance Platform Backend"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["app/tests"]
+pythonpath = ["."]
